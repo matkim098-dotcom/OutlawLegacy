@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUTLAW LEGACY | Official Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+    background:#050505;
+    color:#fff;
+    font-family:'Rajdhani',sans-serif;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(ellipse at 50% 35%,#343434 0%,transparent 45%),
+    radial-gradient(circle at 10% 80%,#202020 0%,transparent 35%),
+    linear-gradient(135deg,#020202,#101010,#030303);
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background-image:
+    linear-gradient(#ffffff08 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+    background-size:50px 50px;
+    mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+/* NAVIGATION */
+
+nav{
+    width:100%;
+    padding:22px 8%;
+    position:absolute;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #ffffff18;
+    background:#00000030;
+    backdrop-filter:blur(10px);
+    z-index:5;
+}
+
+.nav-logo{
+    font-family:'Orbitron',sans-serif;
+    font-size:16px;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.nav-status{
+    font-size:12px;
+    color:#aaa;
+    letter-spacing:2px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    padding:130px 20px 80px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero-label{
+    color:#aaa;
+    font-size:12px;
+    letter-spacing:6px;
+    margin-bottom:30px;
+}
+
+.logo-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo-image{
+    width:min(85%,550px);
+    max-height:350px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 10px #ffffff55)
+           drop-shadow(0 0 25px #ffffff25);
+    animation:logoGlow 3s infinite alternate;
+    transition:.4s;
+}
+
+.logo-image:hover{
+    transform:scale(1.04);
+    filter:drop-shadow(0 0 30px white);
+}
+
+@keyframes logoGlow{
+    from{filter:drop-shadow(0 0 8px #ffffff35)}
+    to{filter:drop-shadow(0 0 25px #ffffff99)}
+}
+
+.subtitle{
+    font-family:'Orbitron',sans-serif;
+    color:#aaa;
+    font-size:11px;
+    letter-spacing:6px;
+    margin-top:25px;
+}
+
+.divider{
+    width:80px;
+    height:2px;
+    background:white;
+    box-shadow:0 0 15px white;
+    margin:35px auto;
+}
+
+.section-heading{
+    font-family:'Orbitron',sans-serif;
+    font-size:17px;
+    letter-spacing:5px;
+    margin-bottom:30px;
+}
+
+/* LEADERSHIP */
+
+.leadership{
+    width:100%;
+    max-width:700px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.person{
+    width:300px;
+    padding:35px 25px;
+    background:linear-gradient(145deg,#202020dd,#080808ee);
+    border:1px solid #ffffff35;
+    border-radius:14px;
+    backdrop-filter:blur(15px);
+    position:relative;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.person::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:2px;
+    background:white;
+    box-shadow:0 0 15px white;
+}
+
+.person:hover{
+    transform:translateY(-10px);
+    border-color:white;
+    box-shadow:0 0 30px #ffffff25;
+}
+
+.person-number{
+    color:#666;
+    font-family:'Orbitron',sans-serif;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:18px;
+}
+
+.role{
+    color:#aaa;
+    font-family:'Orbitron',sans-serif;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:18px;
+}
+
+.person h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:19px;
+    margin-bottom:15px;
+}
+
+.phone{
+    color:#aaa;
+    font-size:16px;
+    letter-spacing:1px;
+}
+
+/* RULES SECTION */
+
+.rules{
+    padding:100px 20px;
+    border-top:1px solid #ffffff15;
+    border-bottom:1px solid #ffffff15;
+    background:linear-gradient(180deg,#ffffff05,transparent);
+}
+
+.rules-container{
+    max-width:850px;
+    margin:auto;
+}
+
+.rules-header{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.rules-header h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(20px,4vw,28px);
+    letter-spacing:4px;
+    margin-bottom:18px;
+    text-shadow:0 0 15px #ffffff55;
+}
+
+.rules-header p{
+    color:#aaa;
+    font-size:15px;
+    letter-spacing:2px;
+    line-height:1.7;
+}
+
+.rules-list{
+    display:grid;
+    gap:14px;
+}
+
+.rule-item{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    padding:20px 22px;
+    background:linear-gradient(145deg,#1b1b1bdd,#080808ee);
+    border:1px solid #ffffff20;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.rule-item:hover{
+    border-color:#ffffff80;
+    transform:translateX(5px);
+    box-shadow:0 0 20px #ffffff12;
+}
+
+.rule-number{
+    min-width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid #ffffff70;
+    border-radius:7px;
+    font-family:'Orbitron',sans-serif;
+    font-size:12px;
+    color:#fff;
+    background:#ffffff0c;
+}
+
+.rule-content h3{
+    font-family:'Orbitron',sans-serif;
+    font-size:12px;
+    letter-spacing:1px;
+    margin-bottom:7px;
+}
+
+.rule-content p{
+    color:#aaa;
+    font-size:16px;
+    line-height:1.6;
+}
+
+.rules-warning{
+    margin-top:30px;
+    padding:18px;
+    text-align:center;
+    border:1px solid #ffffff30;
+    background:#ffffff08;
+    border-radius:8px;
+    color:#ccc;
+    font-size:15px;
+    letter-spacing:1px;
+}
+
+/* MERCHANDISE */
+
+.merch{
+    padding:95px 20px 105px;
+    text-align:center;
+    border-bottom:1px solid #ffffff15;
+    background:linear-gradient(180deg,#ffffff05,transparent);
+}
+
+.merch-intro{
+    max-width:650px;
+    margin:0 auto 35px;
+    color:#999;
+    font-size:17px;
+    line-height:1.8;
+}
+
+.merch-card{
+    width:min(100%,760px);
+    margin:0 auto;
+    padding:18px;
+    background:linear-gradient(145deg,#202020dd,#080808ee);
+    border:1px solid #ffffff35;
+    border-radius:18px;
+    box-shadow:0 0 35px #ffffff10;
+    overflow:hidden;
+}
+
+.merch-poster{
+    display:block;
+    width:100%;
+    max-height:650px;
+    object-fit:contain;
+    border-radius:10px;
+    background:#080808;
+}
+
+/* BUY BUTTON */
+
+.buy-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-top:28px;
+    padding:16px 34px;
+    background:#fff;
+    color:#050505;
+    text-decoration:none;
+    font-family:'Orbitron',sans-serif;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    border:1px solid #fff;
+    border-radius:5px;
+    transition:.3s;
+    box-shadow:0 0 22px #ffffff30;
+}
+
+.buy-button:hover{
+    background:transparent;
+    color:#fff;
+    box-shadow:0 0 30px #ffffff45;
+    transform:translateY(-3px);
+}
+
+.buy-note{
+    margin-top:15px;
+    color:#777;
+    font-size:13px;
+    letter-spacing:1px;
+}
+
+/* ABOUT */
+
+.about{
+    padding:100px 20px;
+    text-align:center;
+    border-top:1px solid #ffffff15;
+}
+
+.about h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:23px;
+    letter-spacing:5px;
+    margin-bottom:25px;
+    text-shadow:0 0 15px white;
+}
+
+.about p{
+    max-width:550px;
+    margin:auto;
+    color:#999;
+    font-size:17px;
+    line-height:1.9;
+}
+
+/* FOOTER */
+
+footer{
+    padding:30px 15px;
+    border-top:1px solid #ffffff15;
+    text-align:center;
+    color:#666;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    nav{
+        padding:20px 6%;
+    }
+
+    .nav-logo{
+        font-size:12px;
+    }
+
+    .nav-status{
+        font-size:9px;
+    }
+
+    .hero{
+        padding-top:120px;
+    }
+
+    .hero-label{
+        font-size:9px;
+        letter-spacing:3px;
+    }
+
+    .logo-image{
+        width:95%;
+    }
+
+    .subtitle{
+        font-size:9px;
+        letter-spacing:4px;
+    }
+
+    .person{
+        width:100%;
+        max-width:330px;
+    }
+
+    .rules{
+        padding:75px 16px;
+    }
+
+    .rule-item{
+        gap:12px;
+        padding:16px 13px;
+    }
+
+    .rule-number{
+        min-width:32px;
+        height:32px;
+        font-size:10px;
+    }
+
+    .rule-content h3{
+        font-size:11px;
+    }
+
+    .rule-content p{
+        font-size:15px;
+    }
+
+    .merch{
+        padding:75px 16px;
+    }
+
+    .merch-card{
+        padding:10px;
+    }
+
+    .buy-button{
+        width:100%;
+        padding:17px 12px;
+        font-size:11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="nav-logo">OL.</div>
+    <div class="nav-status">● OFFICIAL COMMUNITY</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <div class="hero-label">
+        WELCOME TO THE OFFICIAL WEBSITE
+    </div>
+
+    <div class="logo-container">
+        <img
+            src="https://files.catbox.moe/itkq9x.jpg"
+            alt="OUTLAW LEGACY Official Logo"
+            class="logo-image"
+        >
+    </div>
+
+    <p class="subtitle">
+        LOYALTY • RESPECT • LEGACY
+    </p>
+
+    <div class="divider"></div>
+
+    <h2 class="section-heading">LEADERSHIP</h2>
+
+    <div class="leadership">
+
+        <div class="person">
+            <div class="person-number">01 / LEADERSHIP</div>
+            <div class="role">FOUNDER &amp; LEADER</div>
+            <h2>Zyee</h2>
+            <p class="phone">☎ 011-6950-0604</p>
+        </div>
+
+        <div class="person">
+            <div class="person-number">02 / MANAGEMENT</div>
+            <div class="role">CO-LEADER</div>
+            <h2>NAMA CO-LEADER</h2>
+            <p class="phone">☎ 01X-XXXXXXX</p>
+        </div>
+
+    </div>
+
+</header>
+
+<!-- RULES CREW OUTLAW LEGACY -->
+
+<section class="rules" id="rules">
+
+    <div class="rules-container">
+
+        <div class="rules-header">
+
+            <div class="hero-label">
+                OUTLAW LEGACY OFFICIAL COMMUNITY
+            </div>
+
+            <h2>RULES CREW OUTLAW LEGACY</h2>
+
+            <p>
+                PERATURAN WAJIB DIPATUHI<br>
+                OLEH SEMUA AHLI CREW
+            </p>
+
+            <div class="divider"></div>
+
+        </div>
+
+        <div class="rules-list">
+
+            <div class="rule-item">
+                <div class="rule-number">01</div>
+                <div class="rule-content">
+                    <h3>HORMAT SESAMA AHLI</h3>
+                    <p>Semua ahli wajib menghormati ketua, admin dan ahli crew.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <div class="rule-number">02</div>
+                <div class="rule-content">
+                    <h3>DILARANG BERGADUH</h3>
+                    <p>Tidak dibenarkan mencetuskan pergaduhan atau drama sesama ahli.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <div class="rule-number">03</div>
+                <div class="rule-content">
+                    <h3>DILARANG TOXIC</h3>
+                    <p>Jangan menghina, mengejek atau menjatuhkan maruah ahli lain.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <div class="rule-number">04</div>
+                <div class="rule-content">
+                    <h3>WAJIB AKTIF</h3>
+                    <p>Setiap ahli perlu aktif dalam crew dan menyertai aktiviti yang dianjurkan.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <div class="rule-number">05</div>
+                <div class="rule-content">
+                    <h3>DILARANG MEMBAWA MASALAH LUAR</h3>
+                    <p>Jangan membawa pergaduhan luar masuk ke dalam crew.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <div class="rule-number">06</div>
+                <div class="rule-content">
+                    <h3>DILARANG MENYALAHGUNAKAN NAMA CREW</h3>
+                    <p>Tidak boleh menggunakan nama OWL untuk kepentingan peribadi tanpa kebenaran ketua.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <div class="rule-number">07</div>
+                <div class="rule-content">
+                    <h3>DENGAR ARAHAN KETUA</h3>
+                    <p>Semua ahli perlu mematuhi arahan ketua dan admin.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <div class="rule-number">08</div>
+                <div class="rule-content">
+                    <h3>JAGA NAMA BAIK CREW</h3>
+                    <p>Setiap ahli bertanggungjawab menjaga reputasi OWL.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <div class="rule-number">09</div>
+                <div class="rule-content">
+                    <h3>DILARANG MEMBOCORKAN MAKLUMAT DALAMAN</h3>
+                    <p>Segala urusan dalaman crew tidak boleh disebarkan tanpa kebenaran.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <div class="rule-number">10</div>
+                <div class="rule-content">
+                    <h3>SETIA KEPADA CREW</h3>
+                    <p>Jangan menjatuhkan atau memburukkan crew sendiri.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rules-warning">
+            LOYALTY • RESPECT • LEGACY
+            <br>
+            ALL MEMBERS MUST FOLLOW THE RULES.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OFFICIAL MERCHANDISE -->
+
+<section class="merch" id="merch">
+
+    <div class="hero-label">
+        OFFICIAL COMMUNITY MERCHANDISE
+    </div>
+
+    <h2 class="section-heading">
+        OUTLAW FAMILY SHIRT
+    </h2>
+
+    <p class="merch-intro">
+        Represent the family. Wear the legacy.
+        Get the official OUTLAW FAMILY item from our Roblox catalog.
+    </p>
+
+    <div class="merch-card">
+
+        <img
+            class="merch-poster"
+            src="https://files.catbox.moe/bugk1b.jpeg"
+            alt="OUTLAW FAMILY official shirt poster"
+        >
+
+    </div>
+
+    <a
+        class="buy-button"
+        href="https://www.roblox.com/share?item=outlaw-family-official&amp;type=AvatarItemAffiliate&amp;code=179d9f86cb003b4c9473d14174eb97a1"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        ↗ BUY NOW • ROBLOX CATALOG
+    </a>
+
+    <p class="buy-note">
+        CLICK THE BUTTON TO VIEW THE ITEM ON ROBLOX
+    </p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+    <h2>OUR LEGACY</h2>
+
+    <p>
+        Built on loyalty.<br>
+        United by respect.<br>
+        Stronger together.<br><br>
+        Our name is our identity.<br>
+        Our legacy is forever.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 OUTLAW LEGACY
+    <br><br>
+    ALL RIGHTS RESERVED.
+</footer>
+
+</body>
+</html>
